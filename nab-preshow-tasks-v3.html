@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAB 2026 — Pre-Show Task Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf9f7;--card:#ffffff;--border:#e8e6e1;--text:#1a1a18;--muted:#6b6a65;
+  --teal:#0f6e56;--teal-bg:#e6f5ef;--teal-mid:#9FE1CB;
+  --coral:#d85a30;--coral-bg:#fdf0eb;
+  --purple:#534ab7;--purple-bg:#eeedfe;
+  --amber:#854f0b;--amber-bg:#faeeda;
+  --blue:#185FA5;--blue-bg:#E6F1FB;
+  --radius:12px;--radius-sm:7px;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-display:'Fraunces',Georgia,serif;
+}
+body{
+  font-family:var(--font-body);background:var(--bg);color:var(--text);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  padding:2.5rem 1.25rem 5rem;
+  font-size:16px;
+}
+.container{max-width:740px;margin:0 auto}
+
+header{margin-bottom:2.75rem;border-bottom:1px solid var(--border);padding-bottom:2rem}
+h1{font-family:var(--font-display);font-weight:700;font-size:2rem;letter-spacing:-0.025em;margin-bottom:.4rem;line-height:1.2}
+.subtitle{color:var(--muted);font-size:1rem;line-height:1.65}
+.timeline-strip{
+  display:flex;gap:3px;margin-top:1.4rem;border-radius:var(--radius-sm);overflow:hidden;
+}
+.timeline-strip .day{
+  flex:1;text-align:center;padding:.5rem .25rem;font-size:.75rem;font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.day-mon{background:#eeedfe;color:#534ab7}
+.day-tue{background:#e6f5ef;color:#0f6e56}
+.day-wed{background:#faeeda;color:#854f0b}
+.day-thu{background:#fdf0eb;color:#d85a30}
+.day-fri{background:#f1efe8;color:#5f5e5a}
+
+/* Accordion */
+.accordion{margin-bottom:1rem}
+.accordion-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.1rem 1.4rem;cursor:pointer;transition:border-color .15s ease, box-shadow .15s ease;
+  font-family:var(--font-body);font-size:1.05rem;font-weight:500;color:var(--text);
+  text-align:left;
+}
+.accordion-trigger:hover{border-color:#b4b2a9;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.accordion-trigger .person-tag{
+  font-size:.72rem;font-weight:600;letter-spacing:.055em;text-transform:uppercase;
+  padding:.25rem .7rem;border-radius:20px;margin-right:.8rem;flex-shrink:0;
+}
+.accordion-trigger .left{display:flex;align-items:center}
+.accordion-trigger .task-count{color:var(--muted);font-size:.9rem;font-weight:400}
+.accordion-trigger .chevron{
+  width:20px;height:20px;transition:transform .22s ease;flex-shrink:0;
+  color:var(--muted);
+}
+.accordion.open .accordion-trigger .chevron{transform:rotate(180deg)}
+.accordion.open .accordion-trigger{
+  border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent;
+}
+.accordion-body{
+  display:none;background:var(--card);border:1px solid var(--border);border-top:none;
+  border-radius:0 0 var(--radius) var(--radius);
+}
+.accordion.open .accordion-body{display:block}
+
+/* Tags */
+.tag-fahad{background:var(--teal-bg);color:var(--teal)}
+.tag-shamir{background:var(--coral-bg);color:var(--coral)}
+.tag-booth{background:var(--purple-bg);color:var(--purple)}
+
+/* Tasks */
+.task{padding:1.2rem 1.4rem;border-bottom:1px solid var(--border)}
+.task:last-child{border-bottom:none}
+.task-header{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.6rem}
+.task-number{
+  font-family:var(--font-display);font-weight:700;font-size:.85rem;
+  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+.task-title{font-weight:600;font-size:1rem;line-height:1.4;color:var(--text)}
+.task-when{
+  display:inline-block;font-size:.72rem;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--muted);background:var(--bg);
+  padding:.15rem .55rem;border-radius:20px;margin-left:.5rem;vertical-align:middle;
+  border:1px solid var(--border);
+}
+.task-body{margin-left:2.3rem;color:var(--muted);font-size:.95rem;line-height:1.75}
+.task-body p{margin-bottom:.65rem}
+.task-body p:last-child{margin-bottom:0}
+.task-body strong{color:var(--text);font-weight:600}
+.task-body ul{padding-left:1.2rem;margin:.4rem 0 .65rem}
+.task-body li{margin-bottom:.35rem}
+
+.email-template{
+  background:var(--bg);border-radius:var(--radius-sm);padding:1rem 1.1rem;
+  margin:.65rem 0;font-size:.88rem;line-height:1.75;white-space:pre-wrap;
+  border-left:3px solid var(--border);
+}
+.email-template .subj{font-weight:600;color:var(--text);margin-bottom:.3rem;display:block}
+
+.num-fahad{background:var(--teal-bg);color:var(--teal)}
+.num-shamir{background:var(--coral-bg);color:var(--coral)}
+.num-booth{background:var(--purple-bg);color:var(--purple)}
+
+.post-option{
+  background:var(--bg);border-radius:var(--radius-sm);padding:1rem 1.1rem;
+  margin:.65rem 0;font-size:.88rem;line-height:1.8;
+  border-left:3px solid var(--coral);
+}
+.post-option-label{font-weight:600;color:var(--coral);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.45rem}
+
+/* Booth-specific components */
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.2rem}
+.metric-card{background:var(--bg);border-radius:var(--radius-sm);padding:.85rem 1rem;text-align:center;border:1px solid var(--border)}
+.metric-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem;font-weight:500}
+.metric-value{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--text);line-height:1.1}
+.metric-sub{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+
+.flow{display:flex;gap:8px;align-items:stretch;margin:1rem 0;flex-wrap:wrap}
+.flow-step{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;flex:1;min-width:110px;text-align:center}
+.flow-step-n{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin-bottom:.3rem}
+.flow-step-title{font-size:.88rem;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:.25rem}
+.flow-step-sub{font-size:.78rem;color:var(--muted);line-height:1.45}
+.flow-arrow{color:var(--muted);font-size:14px;display:flex;align-items:center;flex-shrink:0}
+
+.booth-section-label{
+  font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:1.25rem 0 .65rem;
+}
+.booth-section-label:first-child{margin-top:0}
+
+.props-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.75rem}
+.prop-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.85rem 1rem}
+.prop-card h4{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:.25rem}
+.prop-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.prop-badge{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .5rem;border-radius:20px;margin-left:.4rem;vertical-align:middle}
+.badge-must{background:var(--purple-bg);color:var(--purple)}
+.badge-nice{background:var(--amber-bg);color:var(--amber)}
+
+/* Checklist */
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{
+  display:flex;align-items:flex-start;gap:.7rem;
+  padding:.7rem 0;border-bottom:1px solid var(--border);
+  font-size:.93rem;color:var(--text);line-height:1.6;
+}
+.checklist li:last-child{border-bottom:none}
+.check-box{
+  width:20px;height:20px;min-width:20px;border-radius:5px;
+  border:1.5px solid #b4b2a9;cursor:pointer;
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  margin-top:2px;transition:all .12s ease;
+}
+.check-box.done{background:var(--teal);border-color:var(--teal)}
+.check-box.done::after{content:'✓';font-size:11px;color:#fff;line-height:1;font-weight:700}
+.checklist .item-text.done{text-decoration:line-through;color:var(--muted)}
+.who-tag{
+  font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:.12rem .5rem;border-radius:20px;margin-left:.4rem;vertical-align:middle;flex-shrink:0;
+}
+.who-mehedi{background:var(--amber-bg);color:var(--amber)}
+.who-jacob{background:var(--blue-bg);color:var(--blue)}
+
+.activity-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:1rem 1.1rem;margin-bottom:.65rem;
+}
+.activity-card h4{font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:.3rem}
+.activity-card p{font-size:.88rem;color:var(--muted);line-height:1.7}
+.act-badge{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .5rem;border-radius:20px;margin-left:.5rem;vertical-align:middle}
+.act-on{background:var(--teal-bg);color:var(--teal)}
+.act-high{background:var(--amber-bg);color:var(--amber)}
+.act-opt{background:var(--border);color:var(--muted)}
+
+.footer-note{
+  margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);
+  font-size:.85rem;color:var(--muted);text-align:center;line-height:1.6;
+}
+
+@media(max-width:560px){
+  .metric-row{grid-template-columns:1fr 1fr}
+  .props-grid{grid-template-columns:1fr}
+  .flow{flex-direction:column}
+  .flow-arrow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>NAB 2026 — Pre-Show Tasks</h1>
+  <p class="subtitle">Booth N1672 · North Hall · April 18–22, Las Vegas<br>
+  Talk: AI Agents for Video Editing · Sun Apr 19, 2:10 pm · Tech Chat Theater</p>
+  <div class="timeline-strip">
+    <div class="day day-mon">Mon 13</div>
+    <div class="day day-tue">Tue 14</div>
+    <div class="day day-wed">Wed 15</div>
+    <div class="day day-thu">Thu 16</div>
+    <div class="day day-fri">Fri 17</div>
+  </div>
+</header>
+
+<!-- FAHAD -->
+<div class="accordion" id="acc-fahad">
+  <button class="accordion-trigger" onclick="toggle('acc-fahad')">
+    <span class="left">
+      <span class="person-tag tag-fahad">Fahad</span>
+      <span class="task-count">8 tasks</span>
+    </span>
+    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+  </button>
+  <div class="accordion-body">
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">1</span>
+        <span class="task-title">OOO Email Triage <span class="task-when">Mon</span></span>
+      </div>
+      <div class="task-body">
+        <p>Go through every out-of-office auto-reply from the NAB email campaign. Sort them into three buckets in a Google Sheet (one tab per bucket):</p>
+        <ul>
+          <li><strong>Bucket A — "I'm at NAB":</strong> Anyone whose OOO mentions NAB, Las Vegas, the convention center, or travel dates overlapping April 18–22. These are confirmed attendees who already saw Eddie's name.</li>
+          <li><strong>Bucket B — Back before NAB:</strong> Anyone with a return date before April 17. They're at their desk right now and can receive a follow-up.</li>
+          <li><strong>Bucket C — Forwarding contacts:</strong> Any OOO that says "contact [name] at [email] while I'm out." Add those alternate contacts to a separate tab — they may be the actual decision-maker.</li>
+        </ul>
+        <p><strong>Columns for each tab:</strong> Name · Email · Company · OOO return date · Notes (paste relevant OOO text, especially anything mentioning NAB).</p>
+        <p><strong>Why this matters:</strong> These are verified, active email addresses of people who already received our first email. Bucket A (NAB attendees) is the highest-priority group for booking booth meetings.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">2</span>
+        <span class="task-title">Sales Navigator Search — Find 35 Profiles <span class="task-when">Mon – Tue</span></span>
+      </div>
+      <div class="task-body">
+        <p>Use LinkedIn Sales Navigator to find 35 profiles of people actively posting about NAB.</p>
+        <p><strong>Search criteria:</strong></p>
+        <ul>
+          <li>Keywords in posts: "NAB 2026", "NAB Show", "heading to Vegas", "see you at NAB"</li>
+          <li>Posted in last 7 days</li>
+          <li>Industry: media production, broadcast, film, post-production</li>
+          <li>Location: US, Canada, UK, Europe, Australia</li>
+          <li>Roles to prioritize: editors, producers, content creators, post-production supervisors, heads of production at mid-size companies</li>
+        </ul>
+        <p><strong>Save as a list:</strong> Name · Title · Company · LinkedIn URL · What their NAB post said (one sentence).</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">3</span>
+        <span class="task-title">Draft + Send Re-engagement Emails <span class="task-when">Tue – Wed</span></span>
+      </div>
+      <div class="task-body">
+        <p>Using the OOO triage sheet, send two rounds of email via GMass from Shamir's email address.</p>
+
+        <p><strong>For Bucket A</strong> (confirmed NAB attendees):</p>
+        <div class="email-template"><span class="subj">Subject: see you at NAB — booth N1672</span>hey [name],
+
+saw you'll be at NAB too. we're at booth N1672 in the north hall all week — demoing Eddie, AI-powered text-based editing for interview and documentary footage.
+
+worth a 5-min stop if you're in post-production. or just reply and we'll find a time.
+
+— shamir</div>
+
+        <p><strong>For Bucket B</strong> (back at their desk, didn't reply first time):</p>
+        <div class="email-template"><span class="subj">Subject: quick — NAB next week</span>hey [name],
+
+we reached out a couple weeks ago — just a quick follow-up since NAB is days away. we're at booth N1672 with Eddie, an AI video editor built for pros working with interview and long-form footage.
+
+if you'll be there, reply and we'll set something up. if not, heyeddie.ai has a quick overview.
+
+— shamir</div>
+
+        <p><strong>For Bucket C</strong> (forwarding contacts): Add these emails to the Bucket B send list — they get the same template.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">4</span>
+        <span class="task-title">Send 35 LinkedIn Connection Requests <span class="task-when">Tue – Wed</span></span>
+      </div>
+      <div class="task-body">
+        <p>Send connection requests with a personalized note referencing each person's specific NAB post. <strong>15–20 per day max</strong> to avoid LinkedIn flagging the account.</p>
+        <p><strong>Template (adapt for each person):</strong></p>
+        <div class="email-template">hey [name] — saw your post about [specific thing from their post]. we're at booth N1672 with Eddie, AI-powered editing for interview/doc footage. drop by if you're around. heyeddie.ai</div>
+        <p>Keep it under 300 characters. The personalized reference to their post is what makes this work.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">5</span>
+        <span class="task-title">NAB Hashtag Monitoring + Engagement <span class="task-when">Thu → through the show</span></span>
+      </div>
+      <div class="task-body">
+        <p>Monitor <strong>#NABShow</strong> and <strong>#NAB2026</strong> on LinkedIn and X. Like and comment on relevant posts using Shamir's LinkedIn account.</p>
+        <p><strong>Target:</strong> 15–20 engagements per day.</p>
+        <p><strong>Who to engage with:</strong> Editors, producers, content creators, post-production professionals, documentary filmmakers, podcast producers — anyone in Eddie's target audience posting about NAB.</p>
+        <p><strong>Comment style:</strong> Natural, conversational, not salesy. Reference booth N1672 only when it flows naturally. Examples:</p>
+        <ul>
+          <li>"we're showing something at N1672 that's relevant to this — would love your take"</li>
+          <li>"this is exactly what we've been building around. swing by N1672 if you get a chance"</li>
+          <li>"great point — curious what you'd think of our approach to this. booth N1672 all week"</li>
+        </ul>
+        <p>Don't copy-paste the same comment on multiple posts. Each one should feel like a real response.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">6</span>
+        <span class="task-title">N8N Automation — Booth Lead Capture <span class="task-when">Wed – Thu</span></span>
+      </div>
+      <div class="task-body">
+        <p>Build two N8N workflows for capturing leads at the booth during NAB:</p>
+
+        <p><strong>Workflow 1: Lead form → Slack notification</strong></p>
+        <ul>
+          <li>Create a simple form (Google Forms or Tally) with fields: <strong>Name</strong>, <strong>Email</strong>, <strong>What do you edit?</strong> (short text), <strong>Interested in?</strong> (checkboxes: Free trial / Demo / Partnership / Just browsing)</li>
+          <li>On submission, send a message to the Eddie GTM Slack channel with the lead details</li>
+          <li>Generate a QR code linking to the form for display at the booth</li>
+        </ul>
+
+        <p><strong>Workflow 2: Lead form → Intercom tagging</strong></p>
+        <ul>
+          <li>On submission, create or update the contact in Intercom and tag them as "NAB 2026"</li>
+          <li>Fallback: auto-append to a Google Sheet for bulk-import to Intercom after the show</li>
+        </ul>
+
+        <p><strong>Test both workflows end-to-end before Friday.</strong></p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">7</span>
+        <span class="task-title">Light Personal Engagement on NAB Posts <span class="task-when">10 min/day, Tue → Fri</span></span>
+      </div>
+      <div class="task-body">
+        <p>Like and comment on NAB-related posts from your personal LinkedIn account. Keep it casual — you're someone attending NAB, not officially repping a company. Comments like "see you there" or genuine reactions to people's posts. Surfaces your profile to the right audience.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-fahad">8</span>
+        <span class="task-title">Delegate to Mehedi <span class="task-when">Ongoing</span></span>
+      </div>
+      <div class="task-body">
+        <p>Tasks that can be handed off to Mehedi for execution:</p>
+        <ul>
+          <li><strong>OOO triage</strong> (Task 1) — Mehedi can do the sorting and sheet creation</li>
+          <li><strong>GMass email sends</strong> (Task 3) — Mehedi can execute the sends after you review the drafts</li>
+          <li><strong>Hashtag monitoring</strong> (Task 5) — Mehedi can handle the daily engagement from Shamir's account</li>
+          <li><strong>N8N automation</strong> (Task 6) — Mehedi can build and test both workflows</li>
+        </ul>
+        <p>Tasks 2, 4, and 7 require your LinkedIn account and stay with you.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SHAMIR -->
+<div class="accordion" id="acc-shamir">
+  <button class="accordion-trigger" onclick="toggle('acc-shamir')">
+    <span class="left">
+      <span class="person-tag tag-shamir">Shamir</span>
+      <span class="task-count">2 tasks</span>
+    </span>
+    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+  </button>
+  <div class="accordion-body">
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-shamir">1</span>
+        <span class="task-title">Publish 2 LinkedIn Posts <span class="task-when">Mon + Thu</span></span>
+      </div>
+      <div class="task-body">
+        <p>Two posts this week — one text post now, one video post Thursday. Pick one of the three options below for the first post. All are designed to spark debate in comments.</p>
+
+        <div class="post-option">
+          <div class="post-option-label">Option A — "The editor's dirty secret"</div>
+Every editor has a dirty secret: they hate the rough cut.
+
+Not the creative edit. Not the storytelling. The rough cut — the 6-8 hours of syncing, logging, pulling selects, and assembling a first pass from 40 hours of interview footage before the real work even begins.
+
+That's not craft. That's data entry with a timeline.
+
+We built Eddie to kill the rough cut. AI reads your transcripts, understands who said what, and assembles a structured first pass in minutes. You take it from there — every creative decision is still yours.
+
+If that scares you, come to NAB and tell me why. Booth N1672. I genuinely want to hear it.
+
+heyeddie.ai
+        </div>
+
+        <div class="post-option">
+          <div class="post-option-label">Option B — "Most AI video tools are lying to you"</div>
+Prediction: 80% of the "AI editing" tools at NAB this year will be auto-captions wearing a trench coat.
+
+Subtitle generation is not editing. Auto-reframe is not editing. Slapping a trendy "AI" label on features that have existed for 5 years is not innovation.
+
+Real AI editing means understanding the structure of your footage — who's speaking, what they're saying, which moments matter — and building a rough cut from that understanding.
+
+That's what we built Eddie to do. Text-based editing for interviews, podcasts, and documentaries. The AI handles assembly. You handle story.
+
+Walk the floor at NAB. Count how many booths can actually do this. Then come to N1672 and see ours.
+        </div>
+
+        <div class="post-option">
+          <div class="post-option-label">Option C — "I built a tool that editors might hate" (recommended)</div>
+I built a tool that some editors might hate me for.
+
+Eddie takes your raw interview footage — 10, 20, 40 hours of it — reads the transcripts, and gives you a structured rough cut in minutes.
+
+Some people hear that and think "finally." Others hear it and think "you're replacing us."
+
+Neither is quite right. The rough cut was never the craft. It was the price of admission to the craft. We just removed the toll booth.
+
+I'm speaking at NAB Sunday (Tech Chat Theater, 2:10pm) about where this is headed. And we're at booth N1672 all week if you want to argue about it in person.
+        </div>
+
+        <p style="margin-top:.85rem"><strong>Posting tip:</strong> Text-only posts (no image, no link in the body) tend to get the most reach on LinkedIn. Put the heyeddie.ai link in the first comment instead of the post body.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-shamir">2</span>
+        <span class="task-title">Record a 30-Second Talking Head Video <span class="task-when">Wed or Thu</span></span>
+      </div>
+      <div class="task-body">
+        <p>Phone camera, casual setting, no production needed. This gets posted on LinkedIn Thursday paired with a short text intro.</p>
+        <p><strong>Suggested script (speak naturally, don't read verbatim):</strong></p>
+        <div class="email-template">"Hey, I'm Shamir. I built Eddie — it takes your raw interview footage, reads the transcripts, and gives you a structured rough cut in minutes.
+
+If you edit interviews, podcasts, or documentaries, I want to show you this at NAB. Booth N1672, all week in the North Hall.
+
+Come tell me if I'm wrong about the rough cut."</div>
+        <p><strong>Post text for Thursday (pair with the video):</strong></p>
+        <div class="email-template">I've watched editors spend 8 hours building a rough cut from 40 hours of interview footage.
+
+We built a tool that does it in minutes.
+
+Not a replacement. A starting point. You still make every creative decision — but you skip the hours of mechanical assembly to get there.
+
+At NAB next week showing this live. Booth N1672, or catch my talk Sunday 2:10pm at Tech Chat Theater.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOOTH PLAYBOOK -->
+<div class="accordion" id="acc-booth">
+  <button class="accordion-trigger" onclick="toggle('acc-booth')">
+    <span class="left">
+      <span class="person-tag tag-booth">Booth</span>
+      <span class="task-count">Playbook — activities, props &amp; lead capture</span>
+    </span>
+    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+  </button>
+  <div class="accordion-body">
+
+    <!-- The Goal -->
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-booth">→</span>
+        <span class="task-title">The Goal</span>
+      </div>
+      <div class="task-body">
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="metric-label">Sign-up target</div>
+            <div class="metric-value">100</div>
+            <div class="metric-sub">booth captures</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">LTV per sign-up</div>
+            <div class="metric-value">$500</div>
+            <div class="metric-sub">~2.5 months paid</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Total target</div>
+            <div class="metric-value">$50k</div>
+            <div class="metric-sub">event payback</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Daily pace</div>
+            <div class="metric-value">25</div>
+            <div class="metric-sub">sign-ups/day</div>
+          </div>
+        </div>
+        <p>Eddie Pro is $200/mo. $500 LTV = a user staying ~2.5 months paid — anyone who clears month 2 gets you there. <strong>Don't just collect names — qualify at the booth.</strong> Interview, podcast, and documentary editors are your ICP. The "what do you edit?" field on the form is your real-time qualifier.</p>
+      </div>
+    </div>
+
+    <!-- The Offer -->
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-booth">1</span>
+        <span class="task-title">The Core Offer — Brownies + 14-Day Free Pro</span>
+      </div>
+      <div class="task-body">
+        <p>Brownies stop foot traffic. The free 14-day Pro trial ($200/mo value) is the real CTA. Verbally: <em>"Takes 30 seconds on this iPad — you'll get access immediately."</em></p>
+
+        <div class="booth-section-label">Lead capture flow</div>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-step-n">01</div>
+            <div class="flow-step-title">Stop at booth</div>
+            <div class="flow-step-sub">Brownie + demo loop running on screen</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-n">02</div>
+            <div class="flow-step-title">iPad form</div>
+            <div class="flow-step-sub">Name, email, "what do you edit?"</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-n">03</div>
+            <div class="flow-step-title">Instant email</div>
+            <div class="flow-step-sub">14-day Pro access delivered</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-n">04</div>
+            <div class="flow-step-title">Intercom tag</div>
+            <div class="flow-step-sub">"NAB 2026" — triggers post-show drip</div>
+          </div>
+        </div>
+
+        <p style="margin-top:.5rem"><strong>If footfall is slow mid-show:</strong> escalate to 1 month free for high-ICP visitors (doc/interview editors, post-houses). Marginal cost is near zero; urgency is higher.</p>
+      </div>
+    </div>
+
+    <!-- Booth Activities -->
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-booth">2</span>
+        <span class="task-title">Booth Activities</span>
+      </div>
+      <div class="task-body">
+
+        <div class="activity-card">
+          <h4>Live demo loop <span class="act-badge act-on">always on</span></h4>
+          <p>60–90 second loop showing Eddie turning raw interview footage into a structured cut. No audio needed — captions on. Run on the biggest monitor you have. This is your primary attention-stopper from 10 feet away. Use real, visually compelling footage — documentary or podcast style. Media professionals at NAB respond to production quality; cheap-looking footage undermines the pitch.</p>
+        </div>
+
+        <div class="activity-card">
+          <h4>"Roast our tool" challenge <span class="act-badge act-high">high engagement</span></h4>
+          <p>Invite people to sit down, load their own footage (or demo footage), and try to break it. Creates dwell time and genuine word-of-mouth. Editors love being the expert in the room — skeptics become your best demo participants. This is the same framing you've been using in creator outreach; bring it to the booth in person.</p>
+        </div>
+
+        <div class="activity-card">
+          <h4>"30 seconds or I delete it" live demo <span class="act-badge act-high">crowd-puller</span></h4>
+          <p>Challenge passersby: "Give me 30 seconds and I'll show you something you haven't seen before." Timer on screen. Creates urgency and theater. Shamir is best for this — it plays well coming from the founder.</p>
+        </div>
+
+        <div class="activity-card">
+          <h4>Spin-to-win after sign-up <span class="act-badge act-opt">optional</span></h4>
+          <p>After submitting the iPad form, attendees spin a wheel: sticker, 1-month extended trial, branded item, or "nothing" (most outcomes). Entry = form submission. Gamification increases completion rates and makes the experience memorable. The "nothing" outcome reinforces the offer — "well, you got the free trial anyway."</p>
+        </div>
+
+        <div class="activity-card">
+          <h4>"Rough cuts are dead" photo op <span class="act-badge act-opt">optional / $30–50</span></h4>
+          <p>A small printed foam-core backdrop with the phrase. Media professionals share this stuff on LinkedIn post-show — gets Eddie's brand into their content for free. Print at a local Las Vegas print shop or FedEx Office near the convention center.</p>
+        </div>
+
+        <div class="booth-section-label">What not to do</div>
+        <ul>
+          <li>Don't require email before letting people watch the demo — let them get hooked first</li>
+          <li>Don't pitch features — pitch the pain (rough cuts, logging, 8 hours of assembly)</li>
+          <li>Don't staff the booth with anyone who can't answer "what kind of footage does this work for"</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Props -->
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-booth">3</span>
+        <span class="task-title">Props &amp; Equipment</span>
+      </div>
+      <div class="task-body">
+        <div class="booth-section-label">Must-have <span class="prop-badge badge-must">required</span></div>
+        <div class="props-grid">
+          <div class="prop-card">
+            <h4>2× iPad or tablet</h4>
+            <p>One locked to the lead form in kiosk/Guided Access mode, one as backup. Charge overnight every night.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Large monitor / TV</h4>
+            <p>Demo loop running at all times. 27"+ ideal. Check if NAB booth package includes one — if not, rent locally.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Brownies</h4>
+            <p>2–3 trays per day (~$50–80 total). Las Vegas Costco or local bakery. Small sign: "Take a brownie, stay for the demo."</p>
+          </div>
+          <div class="prop-card">
+            <h4>QR code standee</h4>
+            <p>Printed A5 or A4 with QR → lead form + "Get 14 days free." Place on the counter and in front of the booth.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Laptop (primary)</h4>
+            <p>Connected to the demo screen. Eddie loaded with pre-prepared footage, ready to run in under 30 seconds.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Power strip</h4>
+            <p>Booths often have just one outlet. Bring your own — powers iPads, laptop, and monitor simultaneously.</p>
+          </div>
+        </div>
+
+        <div class="booth-section-label" style="margin-top:1rem">Nice-to-have <span class="prop-badge badge-nice">optional</span></div>
+        <div class="props-grid">
+          <div class="prop-card">
+            <h4>Branded tablecloth</h4>
+            <p>Cheap, looks professional, covers generic show furniture.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Stickers</h4>
+            <p>"Rough cuts are dead" or Eddie logo. Editors put stickers on everything — decent brand surface for near-zero cost.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Printed 1-pager</h4>
+            <p>Leave-behind for people who want to read later. One problem, one solution, QR to free trial. Keep it short.</p>
+          </div>
+          <div class="prop-card">
+            <h4>Digital business card</h4>
+            <p>HiHello or Blinq with QR — less waste than print, auto-saved to phone. heyeddie.ai front and center.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prep Checklist -->
+    <div class="task">
+      <div class="task-header">
+        <span class="task-number num-booth">4</span>
+        <span class="task-title">Prep Checklist — Before April 18</span>
+      </div>
+      <div class="task-body">
+        <ul class="checklist">
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Build lead capture form (Tally or Google Forms) — fields: Name, Email, "What do you edit?", "How did you hear about us?" <span class="who-tag who-mehedi">Mehedi</span></span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Set up N8N workflow: form submit → tag "NAB 2026" in Intercom + notify GTM Slack channel (Task 6 above) <span class="who-tag who-mehedi">Mehedi</span></span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Confirm provisioning mechanism with Jacob: how does a form submission trigger 14-day Pro access? Slack-paste flow or API? <span class="who-tag who-jacob">Jacob</span></span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Test end-to-end: submit form with your own email → confirm Pro access email arrives within 2 minutes</span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Generate QR code for the form. Print 5–10 copies A5. Laminate if possible. <span class="who-tag who-mehedi">Mehedi</span></span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Prepare demo footage: 2–3 clips (documentary / podcast style). Eddie loaded and ready to demo in under 30 seconds.</span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Lock one iPad to lead form in Guided Access / kiosk mode. Bring charger + USB-C cable.</span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Order brownies for each day. Las Vegas Costco or local bakery — confirm order before arriving. <span class="who-tag who-mehedi">Mehedi</span></span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Write NAB post-show Intercom email sequence for "NAB 2026" tagged contacts — separate from general onboarding, references the booth. Send within 24hrs of show close.</span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Check NAB booth package: does it include a monitor? If not, rent locally or bring one.</span>
+          </li>
+          <li>
+            <span class="check-box" onclick="tick(this)"></span>
+            <span class="item-text">Brief all booth staff: 3-sentence pitch, qualifying questions ("what kind of footage do you edit?"), how to hand off to the iPad form.</span>
+          </li>
+        </ul>
+
+        <div class="booth-section-label" style="margin-top:1.25rem">At-show daily rhythm</div>
+        <ul>
+          <li><strong>Morning:</strong> charge all devices, refill brownies, check Slack for overnight form submissions</li>
+          <li><strong>Every 2hrs:</strong> quick team check — sign-up count, any hot leads to flag for follow-up?</li>
+          <li><strong>End of day:</strong> export that day's leads from the sheet, note any high-priority conversations</li>
+          <li><strong>Post-show (within 24hrs):</strong> trigger NAB follow-up email sequence, share lead tally with Shamir</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer-note">
+  NAB 2026 · Booth N1672, North Hall · April 18–22<br>
+  heyeddie.ai
+</div>
+
+</div>
+
+<script>
+function toggle(id){
+  document.getElementById(id).classList.toggle('open');
+}
+</script>
+</body>
+</html>
